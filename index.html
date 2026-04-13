@@ -84,8 +84,8 @@
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
         .tonal-layering { background-image: radial-gradient(circle at top right, rgba(255, 181, 156, 0.05), transparent); }
-        .nav-link { border-bottom: 2px solid transparent; transition: all 0.3s; }
-        .nav-link.active { border-bottom-color: #FFB59C; }
+        .nav-link { border-bottom: 2px solid transparent; transition: all 0.3s; color: rgba(229,226,225,0.7); font-weight: 400; }
+        .nav-link.active { border-bottom-color: #FFB59C; color: #FFB59C !important; font-weight: 700; }
 
         .dot-label { opacity: 0; transition: opacity 0.3s; position: absolute; right: 32px; white-space: nowrap; }
         .dot-group:hover .dot-label { opacity: 1; }
@@ -498,14 +498,10 @@ function updateDots() {
 function updateTopNav() {
     if (window.scrollY + 300 >= cameraSection.offsetTop) {
         homeNav.classList.remove('active');
-        homeNav.style.color = 'rgba(229,226,225,0.7)';
         gearNav.classList.add('active');
-        gearNav.style.color = '';
     } else {
         homeNav.classList.add('active');
-        homeNav.style.color = '';
         gearNav.classList.remove('active');
-        gearNav.style.color = 'rgba(229,226,225,0.7)';
     }
 }
 
