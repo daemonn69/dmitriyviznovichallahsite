@@ -77,9 +77,9 @@
       }
     </script>
 <style>
-        html { scroll-behavior: smooth; scrollbar-width: none; }
+        html { scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: none; }
         html::-webkit-scrollbar { display: none; }
-        section { scroll-snap-align: start; }
+        section { scroll-snap-align: start; scroll-snap-stop: always; }
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
@@ -95,10 +95,10 @@
         .dot-group.active .dot-label { color: #FFB59C !important; }
         .dot-group:not(.active) .dot-label { color: rgba(229,226,225,0.3) !important; }
 
-        section.section-entering { animation: fadeSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes fadeSlideIn {
-            from { opacity: 0; transform: translateY(60px); }
-            to { opacity: 1; transform: translateY(0); }
+        section.section-entering { animation: fadeIn 0.6s ease forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0.3; }
+            to { opacity: 1; }
         }
 
         .reveal { opacity: 0; transform: translateY(50px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -439,16 +439,17 @@ The grading process is where the story finds its heartbeat. Using an advanced no
 </footer>
 
 <script>
-const sections = ['hero', 'about', 'process', 'camera', 'monitor', 'panel', 'workstation', 'footer'];
+const sectionIds = ['hero', 'about', 'process', 'camera', 'monitor', 'panel', 'workstation', 'footer'];
 const dotGroups = document.querySelectorAll('.dot-group');
 const homeNav = document.getElementById('nav-home');
 const gearNav = document.getElementById('nav-gear');
 const cameraSection = document.getElementById('camera');
+const navHeight = 0;
 
 function updateDots() {
     const scrollY = window.scrollY + window.innerHeight / 2;
-    let activeId = sections[0];
-    sections.forEach(id => {
+    let activeId = sectionIds[0];
+    sectionIds.forEach(id => {
         const el = document.getElementById(id);
         if (el && scrollY >= el.offsetTop) activeId = id;
     });
@@ -476,6 +477,7 @@ function updateTopNav() {
     }
 }
 
+let scrollTimeout;
 function onScroll() {
     updateDots();
     updateTopNav();
@@ -484,38 +486,60 @@ function onScroll() {
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-function animateSectionTransition(targetId) {
-    const target = document.getElementById(targetId);
-    if (!target) return;
-    target.classList.remove('section-entering');
-    void target.offsetWidth;
-    target.classList.add('section-entering');
-    setTimeout(() => target.classList.remove('section-entering'), 800);
+function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    document.documentElement.style.scrollSnapType = 'none';
+    el.classList.remove('section-entering');
+    void el.offsetWidth;
+    el.classList.add('section-entering');
+    window.scrollTo({ top: el.offsetTop, behavior: 'smooth' });
+    setTimeout(() => {
+        document.documentElement.style.scrollSnapType = '';
+        el.classList.remove('section-entering');
+    }, 800);
 }
 
 homeNav.addEventListener('click', (e) => {
     e.preventDefault();
-    animateSectionTransition('hero');
-    document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
+    scrollToSection('hero');
 });
 
 gearNav.addEventListener('click', (e) => {
     e.preventDefault();
-    animateSectionTransition('camera');
-    document.getElementById('camera').scrollIntoView({ behavior: 'smooth' });
+    scrollToSection('camera');
 });
 
 dotGroups.forEach(dot => {
     dot.addEventListener('click', (e) => {
         e.preventDefault();
         const targetId = dot.getAttribute('data-section');
-        if (targetId === 'footer') {
-            document.getElementById('footer').scrollIntoView({ behavior: 'smooth' });
-        } else {
-            animateSectionTransition(targetId);
-            document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
-        }
+        scrollToSection(targetId);
     });
+});
+
+document.addEventListener('keydown', (e) => {
+    const currentScroll = window.scrollY + window.innerHeight / 2;
+    let currentIdx = 0;
+    sectionIds.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el && currentScroll >= el.offsetTop) currentIdx = i;
+    });
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        const next = Math.min(currentIdx + 1, sectionIds.length - 1);
+        scrollToSection(sectionIds[next]);
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        const prev = Math.max(currentIdx - 1, 0);
+        scrollToSection(sectionIds[prev]);
+    } else if (e.key === 'Home') {
+        e.preventDefault();
+        scrollToSection(sectionIds[0]);
+    } else if (e.key === 'End') {
+        e.preventDefault();
+        scrollToSection(sectionIds[sectionIds.length - 1]);
+    }
 });
 
 const revealObserver = new IntersectionObserver((entries) => {
