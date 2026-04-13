@@ -203,14 +203,30 @@
 <span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
 </a>
 <a class="dot-group group flex items-center gap-3" data-section="about" href="#about">
-<span class="dot-label text-[10px] font-label uppercase tracking-widest">Showreel</span>
+<span class="dot-label text-[10px] font-label uppercase tracking-widest">Vision</span>
+<span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
+</a>
+<a class="dot-group group flex items-center gap-3" data-section="process" href="#process">
+<span class="dot-label text-[10px] font-label uppercase tracking-widest">Process</span>
 <span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
 </a>
 <a class="dot-group group flex items-center gap-3" data-section="camera" href="#camera">
-<span class="dot-label text-[10px] font-label uppercase tracking-widest">Gear</span>
+<span class="dot-label text-[10px] font-label uppercase tracking-widest">Camera</span>
 <span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
 </a>
-<a class="dot-group group flex items-center gap-3" data-section="footer" href="#footer">
+<a class="dot-group group flex items-center gap-3" data-section="monitor" href="#monitor">
+<span class="dot-label text-[10px] font-label uppercase tracking-widest">Monitor</span>
+<span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
+</a>
+<a class="dot-group group flex items-center gap-3" data-section="panel" href="#panel">
+<span class="dot-label text-[10px] font-label uppercase tracking-widest">Surface</span>
+<span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
+</a>
+<a class="dot-group group flex items-center gap-3" data-section="workstation" href="#workstation">
+<span class="dot-label text-[10px] font-label uppercase tracking-widest">Station</span>
+<span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
+</a>
+<a class="dot-group group flex items-center gap-3" data-section="footer-section" href="#footer-section">
 <span class="dot-label text-[10px] font-label uppercase tracking-widest">Contact</span>
 <span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
 </a>
@@ -419,32 +435,47 @@ The grading process is where the story finds its heartbeat. Using an advanced no
 </section>
 </main>
 
-<footer class="bg-[#0E0E0E] w-full min-h-[204px] flex flex-col md:flex-row justify-between items-center px-12 py-12 mt-auto" id="footer">
-<div class="mb-8 md:mb-0 text-center md:text-left">
-<h2 class="text-[#E5E2E1] font-bold text-xl tracking-tighter mb-2">Lens &amp; Grade</h2>
-<p class="font-['Manrope'] text-sm tracking-wide text-[#E5E2E1]/50">© 2024 Cinematic Lens. All Rights Reserved.</p>
+<section class="min-h-screen w-full flex items-center bg-surface-container-lowest relative overflow-hidden" id="footer-section">
+<div class="floating-orb w-72 h-72 bg-secondary bottom-10 right-1/4" style="animation-delay: -9s; opacity: 0.06;"></div>
+<footer class="w-full max-w-7xl mx-auto px-12 py-24 relative z-10">
+<div class="text-center mb-16">
+<h2 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter text-on-surface mb-4 glow-text">LET'S <span class="text-primary">CONNECT.</span></h2>
+<p class="font-body text-lg text-on-surface/60 max-w-lg mx-auto">Ready to bring your vision to life? Let's create something extraordinary together.</p>
 </div>
-<div class="flex flex-wrap justify-center gap-8 font-['Manrope'] text-sm tracking-wide">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+<div class="text-center md:text-left">
+<h3 class="text-[#E5E2E1] font-bold text-xl tracking-tighter mb-4">Lens &amp; Grade</h3>
+<p class="font-['Manrope'] text-sm tracking-wide text-[#E5E2E1]/50 leading-relaxed">Cinematic color grading studio. Crafting visual stories since 2024.</p>
+</div>
+<div class="text-center">
+<h4 class="font-headline font-bold text-primary uppercase text-xs tracking-widest mb-4">Social</h4>
+<div class="flex flex-wrap justify-center gap-6 font-['Manrope'] text-sm tracking-wide">
 <a class="text-[#E5E2E1]/50 hover:text-[#FFB59C] transition-colors" href="#">Instagram</a>
 <a class="text-[#E5E2E1]/50 hover:text-[#FFB59C] transition-colors" href="#">Vimeo</a>
 <a class="text-[#E5E2E1]/50 hover:text-[#FFB59C] transition-colors" href="#">LinkedIn</a>
-<a class="text-[#E5E2E1]/50 hover:text-[#FFB59C] transition-colors" href="#">Contact</a>
 </div>
-<div class="mt-8 md:mt-0">
-<button class="flex items-center gap-2 group">
+</div>
+<div class="text-center md:text-right">
+<h4 class="font-headline font-bold text-primary uppercase text-xs tracking-widest mb-4">Contact</h4>
+<a class="text-[#E5E2E1]/50 hover:text-[#FFB59C] transition-colors font-['Manrope'] text-sm tracking-wide" href="mailto:hello@lensandgrade.com">hello@lensandgrade.com</a>
+</div>
+</div>
+<div class="border-t border-on-surface/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-['Manrope'] text-sm tracking-wide text-[#E5E2E1]/40">© 2024 Cinematic Lens. All Rights Reserved.</p>
+<button id="back-to-top" class="flex items-center gap-2 group">
 <span class="text-primary text-xs uppercase font-label tracking-[0.3em]">Back to top</span>
 <span class="material-symbols-outlined text-primary group-hover:-translate-y-1 transition-transform" data-icon="arrow_upward">arrow_upward</span>
 </button>
 </div>
 </footer>
+</section>
 
 <script>
-const sectionIds = ['hero', 'about', 'process', 'camera', 'monitor', 'panel', 'workstation', 'footer'];
+const sectionIds = ['hero', 'about', 'process', 'camera', 'monitor', 'panel', 'workstation', 'footer-section'];
 const dotGroups = document.querySelectorAll('.dot-group');
 const homeNav = document.getElementById('nav-home');
 const gearNav = document.getElementById('nav-gear');
 const cameraSection = document.getElementById('camera');
-const navHeight = 0;
 
 function updateDots() {
     const scrollY = window.scrollY + window.innerHeight / 2;
@@ -455,7 +486,7 @@ function updateDots() {
     });
     dotGroups.forEach(dot => {
         const section = dot.getAttribute('data-section');
-        if (section === activeId || (section === 'camera' && ['camera','monitor','panel','workstation'].includes(activeId))) {
+        if (section === activeId) {
             dot.classList.add('active');
         } else {
             dot.classList.remove('active');
@@ -477,7 +508,6 @@ function updateTopNav() {
     }
 }
 
-let scrollTimeout;
 function onScroll() {
     updateDots();
     updateTopNav();
@@ -513,8 +543,7 @@ gearNav.addEventListener('click', (e) => {
 dotGroups.forEach(dot => {
     dot.addEventListener('click', (e) => {
         e.preventDefault();
-        const targetId = dot.getAttribute('data-section');
-        scrollToSection(targetId);
+        scrollToSection(dot.getAttribute('data-section'));
     });
 });
 
@@ -527,12 +556,10 @@ document.addEventListener('keydown', (e) => {
     });
     if (e.key === 'ArrowDown' || e.key === 'PageDown') {
         e.preventDefault();
-        const next = Math.min(currentIdx + 1, sectionIds.length - 1);
-        scrollToSection(sectionIds[next]);
+        scrollToSection(sectionIds[Math.min(currentIdx + 1, sectionIds.length - 1)]);
     } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
         e.preventDefault();
-        const prev = Math.max(currentIdx - 1, 0);
-        scrollToSection(sectionIds[prev]);
+        scrollToSection(sectionIds[Math.max(currentIdx - 1, 0)]);
     } else if (e.key === 'Home') {
         e.preventDefault();
         scrollToSection(sectionIds[0]);
@@ -544,14 +571,20 @@ document.addEventListener('keydown', (e) => {
 
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
     });
-}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+}, { threshold: 0.01 });
 
 document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .line-reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+        el.classList.add('visible');
+    }
     revealObserver.observe(el);
+});
+
+document.getElementById('back-to-top').addEventListener('click', () => {
+    scrollToSection('hero');
 });
 </script>
 </body></html>
