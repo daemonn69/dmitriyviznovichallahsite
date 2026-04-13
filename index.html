@@ -87,13 +87,14 @@
         .nav-link { border-bottom: 2px solid transparent; transition: all 0.3s; }
         .nav-link.active { border-bottom-color: #FFB59C; }
 
-        .dot-label { opacity: 0; transition: opacity 0.3s; }
+        .dot-label { opacity: 0; transition: opacity 0.3s; position: absolute; right: 32px; white-space: nowrap; }
         .dot-group:hover .dot-label { opacity: 1; }
-        .dot-icon { transition: color 0.4s, transform 0.4s, font-variation-settings 0.4s; }
+        .dot-icon { transition: color 0.4s, transform 0.4s, font-variation-settings 0.4s; display: block; }
         .dot-group.active .dot-icon { color: #FFB59C !important; transform: scale(1.25); font-variation-settings: 'FILL' 1; }
         .dot-group:not(.active) .dot-icon { color: rgba(229,226,225,0.3) !important; transform: scale(1); font-variation-settings: 'FILL' 0; }
         .dot-group.active .dot-label { color: #FFB59C !important; }
         .dot-group:not(.active) .dot-label { color: rgba(229,226,225,0.3) !important; }
+        .dot-group { position: relative; flex-direction: row-reverse; }
 
         section.section-entering { animation: fadeIn 0.6s ease forwards; }
         @keyframes fadeIn {
@@ -185,48 +186,48 @@
     </style>
 </head>
 <body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
-<nav class="fixed top-0 w-full z-50 bg-neutral-950/40 backdrop-blur-2xl nav-glow flex justify-between items-center px-8 py-6 transition-all duration-500">
-<div class="text-xl font-bold tracking-tighter text-[#E5E2E1]">Lens &amp; Grade</div>
+<nav class="fixed top-0 w-full z-50 bg-neutral-950/40 backdrop-blur-2xl nav-glow flex justify-between items-center px-4 md:px-8 py-3 md:py-6 transition-all duration-500">
+<div class="text-lg md:text-xl font-bold tracking-tighter text-[#E5E2E1]">Lens &amp; Grade</div>
 <div class="hidden md:flex gap-8 items-center">
 <a id="nav-home" class="nav-link font-['Inter'] tracking-tight text-sm uppercase text-[#FFB59C] font-bold pb-1" href="#hero">Home</a>
 <a id="nav-gear" class="nav-link font-['Inter'] tracking-tight text-sm uppercase text-[#E5E2E1]/70 hover:text-[#FFB59C] pb-1" href="#camera">Gear</a>
 </div>
-<div class="flex items-center gap-4">
-<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-6 py-2 rounded-lg text-[10px] font-bold uppercase tracking-widest scale-95 active:duration-150 transition-transform">Hire Me</button>
-<span class="material-symbols-outlined text-[#E5E2E1]/70 cursor-pointer" data-icon="menu">menu</span>
+<div class="flex items-center gap-3">
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-4 md:px-6 py-2 rounded-lg text-[9px] md:text-[10px] font-bold uppercase tracking-widest scale-95 active:duration-150 transition-transform">Hire Me</button>
+<span class="material-symbols-outlined text-[#E5E2E1]/70 cursor-pointer text-xl" data-icon="menu">menu</span>
 </div>
 </nav>
 
-<aside class="fixed right-8 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-4 items-center">
-<a class="dot-group active group flex items-center gap-3" data-section="hero" href="#hero">
+<aside class="hidden md:flex fixed right-8 top-1/2 -translate-y-1/2 z-50 flex-col gap-4 items-end">
+<a class="dot-group active" data-section="hero" href="#hero">
 <span class="dot-label text-[10px] font-label uppercase tracking-widest">Intro</span>
 <span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
 </a>
-<a class="dot-group group flex items-center gap-3" data-section="about" href="#about">
+<a class="dot-group" data-section="about" href="#about">
 <span class="dot-label text-[10px] font-label uppercase tracking-widest">Vision</span>
 <span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
 </a>
-<a class="dot-group group flex items-center gap-3" data-section="process" href="#process">
+<a class="dot-group" data-section="process" href="#process">
 <span class="dot-label text-[10px] font-label uppercase tracking-widest">Process</span>
 <span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
 </a>
-<a class="dot-group group flex items-center gap-3" data-section="camera" href="#camera">
+<a class="dot-group" data-section="camera" href="#camera">
 <span class="dot-label text-[10px] font-label uppercase tracking-widest">Camera</span>
 <span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
 </a>
-<a class="dot-group group flex items-center gap-3" data-section="monitor" href="#monitor">
+<a class="dot-group" data-section="monitor" href="#monitor">
 <span class="dot-label text-[10px] font-label uppercase tracking-widest">Monitor</span>
 <span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
 </a>
-<a class="dot-group group flex items-center gap-3" data-section="panel" href="#panel">
+<a class="dot-group" data-section="panel" href="#panel">
 <span class="dot-label text-[10px] font-label uppercase tracking-widest">Surface</span>
 <span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
 </a>
-<a class="dot-group group flex items-center gap-3" data-section="workstation" href="#workstation">
+<a class="dot-group" data-section="workstation" href="#workstation">
 <span class="dot-label text-[10px] font-label uppercase tracking-widest">Station</span>
 <span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
 </a>
-<a class="dot-group group flex items-center gap-3" data-section="footer-section" href="#footer-section">
+<a class="dot-group" data-section="footer-section" href="#footer-section">
 <span class="dot-label text-[10px] font-label uppercase tracking-widest">Contact</span>
 <span class="dot-icon material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
 </a>
@@ -237,7 +238,7 @@
 <div class="floating-orb w-96 h-96 bg-primary top-10 -left-20" style="animation-delay: 0s;"></div>
 <div class="floating-orb w-80 h-80 bg-secondary bottom-20 right-10" style="animation-delay: -7s;"></div>
 <div class="floating-orb w-64 h-64 bg-tertiary top-1/2 left-1/3" style="animation-delay: -14s; opacity: 0.08;"></div>
-<div class="container mx-auto px-8 flex flex-col items-center relative z-10">
+<div class="container mx-auto px-4 md:px-8 flex flex-col items-center relative z-10">
 <div class="relative w-full aspect-video max-w-5xl group overflow-hidden rounded-lg shadow-2xl img-glow gradient-border">
 <img class="w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:scale-105 group-hover:brightness-75 transition-all duration-700" data-alt="Cinematic wide shot of a misty mountain range at sunrise" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtLxbY5nRNUc6XkwHarcSBIoMamoamxBc5SiKJciGa2Pt7MHXcrODUZHYDdz0fp_ViTq3cI9frxJQivCftbhY6R5Ja4xBy5RwLwdNQb4DUIsGaTiGtEBpEOVAAQeGDWzUKXmyZa7Zt8rgsfpcj1wVYNWJnKXuBo74jH1G-fRJxgoHGJnikknS7dtvT-cyGazcl7WHn3RwYQ05tzOw6gcOfDYqBLR9Rab5UyBkn2mExHATaFvJweeYdDV7R57jGIR8AStaOx5IJXAzM"/>
 <div class="absolute inset-0 flex flex-col items-center justify-center bg-black/20 backdrop-blur-sm">
@@ -247,23 +248,23 @@
 </div>
 <div class="absolute bottom-0 left-0 w-full h-1 bg-surface-container-high"><div class="h-full bg-primary w-1/3 line-reveal"></div></div>
 </div>
-<div class="mt-12 text-center reveal" style="transition-delay: 0.2s;">
-<h1 class="font-headline font-extrabold text-5xl md:text-7xl tracking-tighter text-on-surface mb-4 glow-text">GISPON <span class="text-primary">|</span> COLORIST</h1>
-<p class="font-label text-sm tracking-[0.3em] text-on-surface/50 uppercase">Precision Grading &amp; Visual Storytelling</p>
+<div class="mt-6 md:mt-12 text-center reveal" style="transition-delay: 0.2s;">
+<h1 class="font-headline font-extrabold text-3xl md:text-5xl lg:text-7xl tracking-tighter text-on-surface mb-4 glow-text">GISPON <span class="text-primary">|</span> COLORIST</h1>
+<p class="font-label text-[10px] md:text-sm tracking-[0.3em] text-on-surface/50 uppercase">Precision Grading &amp; Visual Storytelling</p>
 </div>
 </div>
 </section>
 
-<section class="h-screen w-full flex items-center bg-surface-container-low px-8 md:px-24 relative overflow-hidden" id="about">
+<section class="h-screen w-full flex items-center bg-surface-container-low px-4 md:px-24 relative overflow-hidden" id="about">
 <div class="floating-orb w-72 h-72 bg-secondary -top-20 right-1/4" style="animation-delay: -5s; opacity: 0.08;"></div>
-<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center relative z-10">
 <div class="md:col-span-5 reveal-left">
-<h2 class="font-headline text-primary font-bold text-sm tracking-widest uppercase mb-6">Introduction</h2>
-<h3 class="font-headline text-5xl md:text-8xl font-extrabold tracking-tighter mb-8 leading-none">THE <br/>VISION.</h3>
+<h2 class="font-headline text-primary font-bold text-xs md:text-sm tracking-widest uppercase mb-4 md:mb-6">Introduction</h2>
+<h3 class="font-headline text-4xl md:text-8xl font-extrabold tracking-tighter mb-4 md:mb-8 leading-none">THE <br/>VISION.</h3>
 <div class="h-1 w-24 bg-primary-container line-reveal mb-8"></div>
 </div>
 <div class="md:col-span-7 reveal-right">
-<p class="font-body text-xl md:text-2xl text-on-surface/80 leading-relaxed mb-8">
+<p class="font-body text-base md:text-xl lg:text-2xl text-on-surface/80 leading-relaxed mb-6 md:mb-8">
 I treat every frame as a master canvas. My approach to color correction isn't just about technical accuracy; it's about <span class="text-secondary font-bold">emotional resonance</span>. By blending modern digital tools with timeless film-stock aesthetics, I create atmospheres that speak before a single word is uttered.
 </p>
 <div class="grid grid-cols-2 gap-8 font-label">
@@ -280,7 +281,7 @@ I treat every frame as a master canvas. My approach to color correction isn't ju
 </div>
 </section>
 
-<section class="h-screen w-full flex items-center bg-surface px-8 overflow-hidden relative" id="process">
+<section class="h-screen w-full flex items-center bg-surface px-4 md:px-8 overflow-hidden relative" id="process">
 <div class="floating-orb w-96 h-96 bg-primary bottom-0 left-1/2" style="animation-delay: -10s; opacity: 0.06;"></div>
 <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
 <div class="relative bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/15 shadow-2xl reveal-left glass-card">
@@ -317,7 +318,7 @@ I treat every frame as a master canvas. My approach to color correction isn't ju
 </div>
 </div>
 <div class="reveal-right">
-<h2 class="font-headline text-5xl font-extrabold tracking-tighter mb-6 leading-tight glow-text">CRAFTING THE <br/><span class="text-secondary">DIGITAL SOUL.</span></h2>
+<h2 class="font-headline text-3xl md:text-5xl font-extrabold tracking-tighter mb-4 md:mb-6 leading-tight glow-text">CRAFTING THE <br/><span class="text-secondary">DIGITAL SOUL.</span></h2>
 <p class="font-body text-lg text-on-surface/70 mb-10 leading-relaxed">
 The grading process is where the story finds its heartbeat. Using an advanced node-based workflow, I isolate specific frequencies of light and color to direct the viewer's eye.
 </p>
@@ -341,17 +342,17 @@ The grading process is where the story finds its heartbeat. Using an advanced no
 </div>
 </section>
 
-<section class="h-screen w-full relative overflow-hidden flex flex-col md:flex-row items-center justify-center px-8 md:px-24 bg-surface gap-12" id="camera">
+<section class="h-screen w-full relative overflow-hidden flex flex-col md:flex-row items-center justify-center px-4 md:px-24 bg-surface gap-6 md:gap-12" id="camera">
 <div class="floating-orb w-80 h-80 bg-primary top-1/4 -right-20" style="animation-delay: -3s; opacity: 0.1;"></div>
 <div class="w-full md:w-3/5 h-1/2 md:h-3/4 relative group reveal-scale">
-<div class="absolute inset-0 bg-surface-container-lowest overflow-hidden rounded-lg img-glow gradient-border">
+<div class="absolute inset-0 bg-surface-container-lowest overflow-hidden rounded-lg img-glow">
 <img alt="Professional Cinema Camera" class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-90 transition-all duration-700 ease-out" data-alt="Cinema camera rig with anamorphic lens" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL9gF89L2FijGr4UwxXM5vI2T-P3do7RfSUYgt48GZNF82-VYgWDHxm_Wy4XUcyMSrZruqKXdA5caXUsWK2_QW6lwIGhod3AqdvdqOy4zCmZaXWQxMA1nn2ddJ5giCTtkDqfcLuDVw2teupOpM5oPn6YKU5f-Q4ZtWFfPTN-XbDpHGd2SqKsQJ0xCrSAIxuGG6klCQb3b_TFYiq22TfWToGu021Ddf2_lHOwE91LeHiXgic40kYZBllefn2oIQoKQ2BcOOW3Dy0IzI"/>
 </div>
 <div class="absolute bottom-0 left-0 w-full h-1 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500"></div>
 </div>
-<div class="w-full md:w-2/5 flex flex-col justify-center gap-6 reveal" style="transition-delay: 0.2s;">
-<div class="font-label text-primary text-xs tracking-[0.3em] uppercase">Capture Core</div>
-<h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter leading-none text-on-background glow-text">Camera Setup</h1>
+<div class="w-full md:w-2/5 flex flex-col justify-center gap-3 md:gap-6 reveal" style="transition-delay: 0.2s;">
+<div class="font-label text-primary text-[10px] md:text-xs tracking-[0.3em] uppercase">Capture Core</div>
+<h1 class="font-headline text-3xl md:text-5xl lg:text-7xl font-extrabold tracking-tighter leading-none text-on-background glow-text">Camera Setup</h1>
 <p class="font-body text-on-background/60 max-w-md">Our primary acquisition tool for high-dynamic range content, ensuring maximum latitude for the color grade.</p>
 <div class="grid grid-cols-2 gap-4 mt-4">
 <div class="bg-surface-container-low p-4 rounded-lg glass-card">
@@ -366,17 +367,17 @@ The grading process is where the story finds its heartbeat. Using an advanced no
 </div>
 </section>
 
-<section class="h-screen w-full relative overflow-hidden flex flex-col md:flex-row-reverse items-center justify-center px-8 md:px-24 bg-surface-container-low gap-12" id="monitor">
+<section class="h-screen w-full relative overflow-hidden flex flex-col md:flex-row-reverse items-center justify-center px-4 md:px-24 bg-surface-container-low gap-6 md:gap-12" id="monitor">
 <div class="floating-orb w-72 h-72 bg-secondary top-1/3 -left-10" style="animation-delay: -8s; opacity: 0.08;"></div>
 <div class="w-full md:w-3/5 h-1/2 md:h-3/4 relative group reveal-scale">
-<div class="absolute inset-0 bg-surface-container-lowest overflow-hidden rounded-lg img-glow gradient-border">
+<div class="absolute inset-0 bg-surface-container-lowest overflow-hidden rounded-lg img-glow">
 <img alt="Reference Monitor" class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-90 transition-all duration-700 ease-out" data-alt="4K HDR reference monitor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ7FiOqryBWBFvscfXDWBpLv4KXhJFqi9_psUArxAmIiIWBAQaii5W2E5oMjcNCFs0kSMkrJgwYWmsbnvHqnoHip4tPIOdZlDk-cEtXEy-EiR7dMVUfGVOh_IvRCqxXu6ogkvOL-SicsezyRu4x7fwOTn4vM2c7NJlABwupJ55CZG8hIq-phYigjB5K9zPDJrKbIldNb4ruYdl7pPmgHuYs_Y863Hsxu1OU5kzc0LvE5SRnBNoRJfJS9UbEzLboCPDsqdj24FENKhq"/>
 </div>
 <div class="absolute bottom-0 left-0 w-full h-1 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500"></div>
 </div>
-<div class="w-full md:w-2/5 flex flex-col justify-center gap-6 reveal" style="transition-delay: 0.2s;">
-<div class="font-label text-primary text-xs tracking-[0.3em] uppercase">Visual Truth</div>
-<h2 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter leading-none text-on-background glow-text">Reference Monitor</h2>
+<div class="w-full md:w-2/5 flex flex-col justify-center gap-3 md:gap-6 reveal" style="transition-delay: 0.2s;">
+<div class="font-label text-primary text-[10px] md:text-xs tracking-[0.3em] uppercase">Visual Truth</div>
+<h2 class="font-headline text-3xl md:text-5xl lg:text-7xl font-extrabold tracking-tighter leading-none text-on-background glow-text">Reference Monitor</h2>
 <p class="font-body text-on-background/60 max-w-md">The master display. Calibrated monthly to REC.709 and DCI-P3 standards to ensure what we see is absolute.</p>
 <div class="bg-surface-container-high p-6 rounded-lg border-l-2 border-primary glass-card">
 <ul class="space-y-3 font-label text-xs tracking-wider uppercase text-on-background/80">
@@ -388,17 +389,17 @@ The grading process is where the story finds its heartbeat. Using an advanced no
 </div>
 </section>
 
-<section class="h-screen w-full relative overflow-hidden flex flex-col md:flex-row items-center justify-center px-8 md:px-24 bg-surface gap-12" id="panel">
+<section class="h-screen w-full relative overflow-hidden flex flex-col md:flex-row items-center justify-center px-4 md:px-24 bg-surface gap-6 md:gap-12" id="panel">
 <div class="floating-orb w-64 h-64 bg-tertiary bottom-10 right-1/4" style="animation-delay: -12s; opacity: 0.06;"></div>
 <div class="w-full md:w-3/5 h-1/2 md:h-3/4 relative group reveal-scale">
-<div class="absolute inset-0 bg-surface-container-lowest overflow-hidden rounded-lg img-glow gradient-border">
+<div class="absolute inset-0 bg-surface-container-lowest overflow-hidden rounded-lg img-glow">
 <img alt="Color Grading Control Panel" class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-90 transition-all duration-700 ease-out" data-alt="Control surface with trackballs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYDRpdiI63ebgTs-QzCqMtekq5sW4fvoc3j1lbRe01VL2RDhZ3N9IJ7RKBYtCZEn7oLWX094MCIY_dZszzZyf0aLaATXG0LMnYmejjdJ7y0hWvYzhWGNPWjBitNVd3-p6ebdoil5pDxFrd8f_H-OjvPHGaQiZXiie0UKc5u0AGAkf0gIsKI3gJfP-T2LRw_xw7r5d_t-vpBzHNh7P7BBtGQoghLv25uHiddz3EWW0APiS1xPRwi26Zt26BzdM7tY9WGZq_s1wU5c4T"/>
 </div>
 <div class="absolute bottom-0 left-0 w-full h-1 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500"></div>
 </div>
-<div class="w-full md:w-2/5 flex flex-col justify-center gap-6 reveal" style="transition-delay: 0.2s;">
-<div class="font-label text-primary text-xs tracking-[0.3em] uppercase">Tactile Control</div>
-<h2 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter leading-none text-on-background glow-text">Control Surface</h2>
+<div class="w-full md:w-2/5 flex flex-col justify-center gap-3 md:gap-6 reveal" style="transition-delay: 0.2s;">
+<div class="font-label text-primary text-[10px] md:text-xs tracking-[0.3em] uppercase">Tactile Control</div>
+<h2 class="font-headline text-3xl md:text-5xl lg:text-7xl font-extrabold tracking-tighter leading-none text-on-background glow-text">Control Surface</h2>
 <p class="font-body text-on-background/60 max-w-md">Precision trackballs and rings allow for simultaneous manipulation of lift, gamma, and gain.</p>
 <div class="grid grid-cols-1 gap-2">
 <div class="flex items-center gap-4 bg-surface-container-lowest p-3 rounded-lg glass-card">
@@ -413,17 +414,17 @@ The grading process is where the story finds its heartbeat. Using an advanced no
 </div>
 </section>
 
-<section class="h-screen w-full relative overflow-hidden flex flex-col md:flex-row-reverse items-center justify-center px-8 md:px-24 bg-surface-container-low gap-12" id="workstation">
+<section class="h-screen w-full relative overflow-hidden flex flex-col md:flex-row-reverse items-center justify-center px-4 md:px-24 bg-surface-container-low gap-6 md:gap-12" id="workstation">
 <div class="floating-orb w-96 h-96 bg-primary top-1/4 left-1/4" style="animation-delay: -6s; opacity: 0.07;"></div>
 <div class="w-full md:w-3/5 h-1/2 md:h-3/4 relative group reveal-scale">
-<div class="absolute inset-0 bg-surface-container-lowest overflow-hidden rounded-lg img-glow gradient-border">
+<div class="absolute inset-0 bg-surface-container-lowest overflow-hidden rounded-lg img-glow">
 <img alt="Workstation Internal" class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-90 transition-all duration-700 ease-out" data-alt="High-performance workstation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpLI2Q4fNLDbc48H4Yh6Y3yswIgjSLqy9QG9fQZ4deyecSeh2BWAxj5SLuYIYruvMhkqSjKb4OPWBaW_n-ENQtKyWeQBgPTc-leoTaRoD94k69uzAbo2eVNsa2EuKgpWO6j8nbyV_k6j29QOKsd7cRYXKiZtgFEhvHwHJPwdeKYTR8mf8iOtSgOIJI4jfihV_m69YBMdJ2EuvZ95olBJl8A9ZDuEf_q0aaDdoZVd04IqSI3lW1WOk2W2pwQMWojoE5B0WV6_aR4CVC"/>
 </div>
 <div class="absolute bottom-0 left-0 w-full h-1 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500"></div>
 </div>
-<div class="w-full md:w-2/5 flex flex-col justify-center gap-6 reveal" style="transition-delay: 0.2s;">
-<div class="font-label text-primary text-xs tracking-[0.3em] uppercase">Neural Engine</div>
-<h2 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter leading-none text-on-background glow-text">Color Station</h2>
+<div class="w-full md:w-2/5 flex flex-col justify-center gap-3 md:gap-6 reveal" style="transition-delay: 0.2s;">
+<div class="font-label text-primary text-[10px] md:text-xs tracking-[0.3em] uppercase">Neural Engine</div>
+<h2 class="font-headline text-3xl md:text-5xl lg:text-7xl font-extrabold tracking-tighter leading-none text-on-background glow-text">Color Station</h2>
 <p class="font-body text-on-background/60 max-w-md">Dual-GPU architecture designed specifically for real-time 8K playback and AI-accelerated masking.</p>
 <div class="flex flex-wrap gap-2">
 <span class="px-3 py-1 bg-secondary/10 text-secondary border border-secondary/20 rounded-full font-label text-[10px] uppercase tracking-tighter tag-hover">128GB RAM</span>
@@ -437,12 +438,12 @@ The grading process is where the story finds its heartbeat. Using an advanced no
 
 <section class="min-h-screen w-full flex items-center bg-surface-container-lowest relative overflow-hidden" id="footer-section">
 <div class="floating-orb w-72 h-72 bg-secondary bottom-10 right-1/4" style="animation-delay: -9s; opacity: 0.06;"></div>
-<footer class="w-full max-w-7xl mx-auto px-12 py-24 relative z-10">
-<div class="text-center mb-16">
-<h2 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter text-on-surface mb-4 glow-text">LET'S <span class="text-primary">CONNECT.</span></h2>
+<footer class="w-full max-w-7xl mx-auto px-4 md:px-12 py-12 md:py-24 relative z-10">
+<div class="text-center mb-8 md:mb-16">
+<h2 class="font-headline text-3xl md:text-5xl lg:text-7xl font-extrabold tracking-tighter text-on-surface mb-4 glow-text">LET'S <span class="text-primary">CONNECT.</span></h2>
 <p class="font-body text-lg text-on-surface/60 max-w-lg mx-auto">Ready to bring your vision to life? Let's create something extraordinary together.</p>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-8 md:mb-16">
 <div class="text-center md:text-left">
 <h3 class="text-[#E5E2E1] font-bold text-xl tracking-tighter mb-4">Lens &amp; Grade</h3>
 <p class="font-['Manrope'] text-sm tracking-wide text-[#E5E2E1]/50 leading-relaxed">Cinematic color grading studio. Crafting visual stories since 2024.</p>
@@ -568,6 +569,27 @@ document.addEventListener('keydown', (e) => {
         scrollToSection(sectionIds[sectionIds.length - 1]);
     }
 });
+
+let wheelTimeout = false;
+window.addEventListener('wheel', (e) => {
+    if (wheelTimeout) { e.preventDefault(); return; }
+    const currentScroll = window.scrollY + window.innerHeight / 2;
+    let currentIdx = 0;
+    sectionIds.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el && currentScroll >= el.offsetTop) currentIdx = i;
+    });
+    if (Math.abs(e.deltaY) > 30) {
+        e.preventDefault();
+        if (e.deltaY > 0) {
+            scrollToSection(sectionIds[Math.min(currentIdx + 1, sectionIds.length - 1)]);
+        } else {
+            scrollToSection(sectionIds[Math.max(currentIdx - 1, 0)]);
+        }
+        wheelTimeout = true;
+        setTimeout(() => { wheelTimeout = false; }, 800);
+    }
+}, { passive: false });
 
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
