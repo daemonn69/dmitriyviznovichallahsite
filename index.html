@@ -498,14 +498,14 @@ function updateDots() {
 function updateTopNav() {
     if (window.scrollY + 300 >= cameraSection.offsetTop) {
         homeNav.classList.remove('active');
-        homeNav.classList.add('text-[#E5E2E1]/70');
+        homeNav.style.color = 'rgba(229,226,225,0.7)';
         gearNav.classList.add('active');
-        gearNav.classList.remove('text-[#E5E2E1]/70');
+        gearNav.style.color = '';
     } else {
         homeNav.classList.add('active');
-        homeNav.classList.remove('text-[#E5E2E1]/70');
+        homeNav.style.color = '';
         gearNav.classList.remove('active');
-        gearNav.classList.add('text-[#E5E2E1]/70');
+        gearNav.style.color = 'rgba(229,226,225,0.7)';
     }
 }
 
